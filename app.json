@@ -1,0 +1,17 @@
+{
+  "pages": [
+    "pages/index/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "普通话测试",
+    "navigationBarTextStyle": "black"
+  },
+  "permission": {
+    "scope.record": {
+      "desc": "用于录制您的普通话发音"
+    }
+  },
+  "sitemapLocation": "sitemap.json"
+}

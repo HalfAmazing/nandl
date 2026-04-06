@@ -1,0 +1,58 @@
+<view class="container">
+  <text class="title">普通话测试</text>
+  
+  <view class="input-section">
+    <text class="label">测试文本</text>
+    <textarea
+      value="{{text}}"
+      bindinput="handleTextChange"
+      placeholder="请输入要测试的文本..."
+      class="textarea"
+    />
+  </view>
+
+  <view class="button-section">
+    <view 
+      class="voice-button {{isRecording ? 'recording' : ''}}" 
+      bindlongpress="startRecording"
+      bindtouchend="stopRecording"
+      style="opacity: {{hasText ? 1 : 0.6}}"
+    >
+      <text class="voice-button-text">{{isRecording ? '松开结束' : '长按录音'}}</text>
+      <text wx:if="{{isRecording}}" class="recording-time">{{recordingTime}}s</text>
+    </view>
+    <view class="secondary-button" bindtap="resetTest">
+      重置
+    </view>
+  </view>
+
+  <text wx:if="{{error}}" class="error">{{error}}</text>
+
+  <view wx:if="{{isRecording}}" class="recording-indicator">
+    <view class="recording-circle"></view>
+    <text class="recording-text">正在录音...</text>
+  </view>
+
+  <view wx:if="{{isProcessing}}" class="loading">
+    <text>正在分析...</text>
+  </view>
+
+  <view wx:if="{{result}}" class="result-section">
+    <text class="result-title">测试结果</text>
+    <view class="result-item">
+      <text><text class="strong">总体评分：</text>{{result.overall}}分</text>
+    </view>
+    <text class="result-title">详细分析</text>
+    <view wx:for="{{result.details}}" wx:key="index" class="result-item">
+      <text><text class="strong">词语：</text>{{item.word}}</text>
+      <text><text class="strong">评分：</text>{{item.score}}分</text>
+      <text><text class="strong">建议：</text>{{item.suggestion}}</text>
+      <view wx:if="{{item.phonetic}}" class="phonetic-analysis">
+        <text class="sub-title">发音分析：</text>
+        <text><text class="strong">声母：</text>{{item.phonetic.initial}}</text>
+        <text><text class="strong">韵母：</text>{{item.phonetic.final}}</text>
+        <text><text class="strong">声调：</text>{{item.phonetic.tone}}</text>
+      </view>
+    </view>
+  </view>
+</view>
