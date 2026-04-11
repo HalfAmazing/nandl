@@ -1,13 +1,29 @@
 <view class="container">
-  <text class="title">普通话测试</text>
   
   <view class="input-section">
-    <text class="label">测试文本</text>
+    <view class="button-container">
+      <view 
+        class="voice-input-button {{isVoiceInputRecording ? 'recording' : ''}}" 
+        bindlongpress="startVoiceInput"
+        bindtouchend="stopVoiceInput"
+        style="cursor: pointer;"
+      >
+        <text class="button-icon">{{isVoiceInputRecording ? '🎤' : '🎤'}}</text>
+        <text class="button-text">{{isVoiceInputRecording ? '松开结束' : '长按输入'}}</text>
+        <text wx:if="{{isVoiceInputRecording}}" class="recording-time">{{voiceInputTime}}s</text>
+      </view>
+      <view class="reset-button-wrapper">
+        <view class="reset-button" bindtap="resetTest">
+          <text class="button-icon">↻</text>
+          <text class="button-text">重置</text>
+        </view>
+      </view>
+    </view>
     <textarea
+      class="textarea"
+      placeholder="请输入要测试的普通话内容，然后点击下发按钮进行测试"
       value="{{text}}"
       bindinput="handleTextChange"
-      placeholder="请输入要测试的文本..."
-      class="textarea"
     />
   </view>
 
@@ -16,13 +32,10 @@
       class="voice-button {{isRecording ? 'recording' : ''}}" 
       bindlongpress="startRecording"
       bindtouchend="stopRecording"
-      style="opacity: {{hasText ? 1 : 0.6}}"
+      style="opacity: {{hasText ? 1 : 0.6}}; cursor: pointer;"
     >
-      <text class="voice-button-text">{{isRecording ? '松开结束' : '长按录音'}}</text>
+      <text class="voice-button-text">{{isRecording ? '松开结束' : '长按讲述并测试'}}</text>
       <text wx:if="{{isRecording}}" class="recording-time">{{recordingTime}}s</text>
-    </view>
-    <view class="secondary-button" bindtap="resetTest">
-      重置
     </view>
   </view>
 
